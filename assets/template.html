@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--glow:#fff;--ink:#161616;--pn:#f6f5f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--ac:__ACCENT__;--bgm:__BGEDGE__;--bg:#fff;--glow:#fff;--ink:#161616;--pn:#f6f5f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{height:100%;margin:0;overflow:hidden;background:#fff;color:var(--ink);font:300 12px/1.4 "Hanken Grotesk",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+body{height:100%;margin:0;overflow:hidden;background:radial-gradient(ellipse 65% 60% at 50% 52%,#fff 0%,var(--bgm) 100%);color:var(--ink);font:300 12px/1.4 "Hanken Grotesk",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 button{font:inherit;color:inherit}
@@ -16,12 +16,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .bar{position:fixed;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .bar>*{pointer-events:auto}
 .brand{position:absolute;left:50%;transform:translateX(-50%);font-size:24px;font-weight:300;letter-spacing:.02em}
-.brand sup{font-size:9px}
+.brand sup{font-size:9px;color:var(--ac)}
+#no{color:var(--ac);letter-spacing:.08em}
+#pr{display:block;margin-top:8px;letter-spacing:.04em;opacity:.75}
 #idx{position:fixed;left:14px;top:50%;transform:translateY(-50%)}
 #mode{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
 #mode button{background:none;border:0;padding:12px 7px;font-size:10px;letter-spacing:.06em;cursor:pointer}
 #mode .on{background:var(--ink);color:var(--bg)}
-#hint{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:62px;height:62px;border:1px dashed var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px;letter-spacing:.08em;pointer-events:none;transition:opacity .5s}
+#hint{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:62px;height:62px;border:1px dashed var(--ac);color:var(--ac);border-radius:50%;display:grid;place-items:center;font-size:10px;letter-spacing:.08em;pointer-events:none;transition:opacity .5s}
 #cap{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #cap h1{margin:2px 0 0;font:italic 400 clamp(26px,5vw,40px)/1 "Instrument Serif",serif}
 #shop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
@@ -43,7 +45,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .full{width:100%;margin:14px 0;padding:15px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;letter-spacing:.06em}
 .th{display:block;width:100%;height:210px;object-fit:contain;object-position:center bottom;margin:0 0 6px}
 .dot{position:fixed;left:0;top:0;z-index:4;display:block;width:26px;height:26px;margin:-13px 0 0 -13px;background:none;border:0;padding:0;cursor:pointer;will-change:transform}
-.dot b{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#161616;color:#fff;display:grid;place-items:center;font:500 11px "Hanken Grotesk",sans-serif;flex:none}
+.dot b{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:500 11px "Hanken Grotesk",sans-serif;flex:none}
 .dot span{position:absolute;left:33px;top:3px;background:#fff;border:1px dashed #161616;border-radius:99px;padding:3px 10px;font-size:10px;line-height:1.3;white-space:nowrap;color:#161616;transition:top .2s}
 .dot.l span{left:auto;right:33px}
 .dot.on b{background:#2d7a4f}
@@ -64,7 +66,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <button class="pill" id="idx">Index</button>
 <div id="mode"><button class="on" data-m="ring">RING</button><button data-m="grid">GRID</button></div>
 <div id="hint">DRAG</div>
-<div id="cap"><span id="no">01 / 06</span><h1 id="nm"></h1></div>
+<div id="cap"><span id="no">01 / 06</span><h1 id="nm"></h1><span id="pr"></span></div>
 <div id="shop"><span>Shop the look</span><b id="plus" aria-label="Shop the look">+</b></div>
 <div id="hs"></div><div id="mt"></div>
 <aside class="panel" id="ix"><button class="x" id="ixc" aria-label="Close index">×</button><h3>Index</h3><div id="il"></div></aside>
@@ -92,26 +94,27 @@ add(new THREE.SphereGeometry(.29,18,10,0,6.283,0,1.7),h,0,2.15,-.02);
 add(new THREE.TorusGeometry(.3,.035,8,20,Math.PI),'#222',0,2.15,0);
 const sh=new THREE.Mesh(new THREE.CircleGeometry(.75,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.13}));
 sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);return g}
+const SHT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(.55,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const IMG=__IMAGES__;
-const HT=__HEIGHTS__,tl=new THREE.TextureLoader(),F=L.map((l,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,alphaTest:.02}));g.userData.i=i;tl.load(IMG[i],t=>{m.material.map=t;m.material.opacity=1;m.material.needsUpdate=true;const h=HT[i];m.scale.set(h*t.image.width/t.image.height,h,1);m.position.y=h/2;g.userData.w=h*t.image.width/t.image.height;g.userData.h=h});g.add(m);const sh=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.1}));sh.scale.set(HT[i]*.28,HT[i]*.09,1);sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);S.add(g);return g});
-let vy=0,isP=false,rot=0,tgt=0,mode='ring',act=0,drag=0,lx=0,moved=0,vel=0,RR=3.4,cols=3,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HT=__HEIGHTS__,HAV=__HEIGHTS__.reduce((a,b)=>a+b,0)/__HEIGHTS__.length,tl=new THREE.TextureLoader(),F=L.map((l,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,alphaTest:.02}));g.userData.i=i;tl.load(IMG[i],t=>{m.material.map=t;m.material.opacity=1;m.material.needsUpdate=true;const h=HT[i];m.scale.set(h*t.image.width/t.image.height,h,1);m.position.y=h/2;g.userData.w=h*t.image.width/t.image.height;g.userData.h=h});g.add(m);const sh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false}));sh.scale.set(HT[i]*.28,HT[i]*.09,1);sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);S.add(g);return g});
+let vy=0,zm=1,isP=false,rot=0,tgt=0,mode='ring',act=0,drag=0,lx=0,moved=0,vel=0,RR=3.4,cols=3,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){const w=innerWidth,h=innerHeight,a=w/h,P=a<.8;R.setSize(w,h,false);C.aspect=a;
-C.position.set(0,4.4,P?14.5:10);C.lookAt(0,1.1,-1.5);C.updateProjectionMatrix();RR=Math.max(P?1.9:3.4,N>2?1.2/Math.sin(Math.PI/N):2);cols=P?2:(N>6?4:3);isP=P}
+C.position.set(0,4.6,P?15.5:9.8);C.lookAt(0,1.5,-1.5);C.updateProjectionMatrix();RR=Math.max(P?1.9:3.4,N>2?1.35/Math.sin(Math.PI/N):2);cols=P?2:(N>6?4:3);isP=P}
 addEventListener('resize',size);size();
 const mod=(a,n)=>((a%n)+n)%n;
 function go(i){let d=mod(-i*step-tgt+Math.PI,Math.PI*2)-Math.PI;tgt+=d}
 function tick(t){requestAnimationFrame(tick);
 if(!drag)rot+=(tgt-rot)*.09;
-const rows=Math.ceil(N/cols),gs=rows>2?.45:.55,k2=gs/.55;
+const rows=Math.ceil(N/cols),base=rows>2?.42:.55,gs=base*2.5/HAV,k2=base/.55;
 F.forEach((g,i)=>{let x,y,z,s;
-if(mode=='ring'){const a=i*step+rot;x=Math.sin(a)*RR;z=Math.cos(a)*RR-RR;y=0;const d=(Math.cos(a)+1)/2;s=.6+.54*Math.pow(d,2.2);if(g.userData.w)g.children[0].material.opacity=.3+.7*Math.pow(d,1.4)}
-else{if(g.userData.w)g.children[0].material.opacity=1;x=(i%cols-(cols-1)/2)*2.3*k2;y=((rows-1)/2-Math.floor(i/cols))*1.75*k2+.5;z=0;s=gs}
+if(mode=='ring'){const a=i*step+rot;x=Math.sin(a)*RR;z=Math.cos(a)*RR-RR;y=0;const d=(Math.cos(a)+1)/2;s=.55+.7*Math.pow(d,2.2);if(g.userData.w)g.children[0].material.opacity=.3+.7*Math.pow(d,1.4)}
+else{if(g.userData.w)g.children[0].material.opacity=1;x=(i%cols-(cols-1)/2)*2.3*k2;y=((rows-1)/2-Math.floor(i/cols))*1.75*k2+.75;z=0;s=gs}
 g.position.x+=(x-g.position.x)*.1;g.position.y+=(y-g.position.y)*.1;g.position.z+=(z-g.position.z)*.1;
 const k=g.scale.x+(s-g.scale.x)*.1;g.scale.setScalar(k);
 g.rotation.x=-.06;g.rotation.y=still?0:Math.sin(t*.0012+i*1.7)*.1});
 const n=mod(Math.round(-tgt/step),N);if(n!=act){act=n;cap()}
-place();const tv=(isP&&hot>=0)?innerHeight*.16:0;vy+=(tv-vy)*.12;if(Math.abs(vy)>.5||Math.abs(tv-vy)>.5)C.setViewOffset(innerWidth,innerHeight,0,Math.round(vy),innerWidth,innerHeight);else if(C.view&&C.view.enabled)C.clearViewOffset();R.render(S,C)}
-function cap(){$('no').textContent=String(act+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('nm').textContent=L[act].n}
+place();const tz=(isP&&hot>=0)?.7:1;zm+=(tz-zm)*.12;if(Math.abs(C.zoom-zm)>.001){C.zoom=zm;C.updateProjectionMatrix()}const tv=(isP&&hot>=0)?innerHeight*.07:0;vy+=(tv-vy)*.12;if(Math.abs(vy)>.5||Math.abs(tv-vy)>.5)C.setViewOffset(innerWidth,innerHeight,0,Math.round(vy),innerWidth,innerHeight);else if(C.view&&C.view.enabled)C.clearViewOffset();R.render(S,C)}
+function cap(){$('no').textContent=String(act+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('nm').textContent=L[act].n;const sb=L[act].i.reduce((a,b)=>a+(+b[2]||0),0);$('pr').textContent='__CUR__ '+Math.round(sb*(1-__DISC__)).toLocaleString('en-US')+' · '+L[act].i.length+' pieces · tap to shop'}
 cap();requestAnimationFrame(tick);
 c.onpointerdown=e=>{drag=1;lx=e.clientX;moved=0;vel=0;c.setPointerCapture(e.pointerId);$('hint').style.opacity=0};
 c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);if(mode=='ring'){vel=dx*.007;rot+=vel;tgt=rot}};
