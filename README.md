@@ -24,3 +24,11 @@ New photos: `tools/cutout.py` (needs `pip install "rembg[cpu]"`) then `tools/cle
 - Look and item names were written from the photos; check them.
 - Add a real contact (phone / Telegram / TikTok) for ordering; the bag is a demo and does not send orders.
 - three.js loads from cdnjs and fonts from Google Fonts, so visitors need internet access.
+
+## Update: shop-the-look interactions
+- Numbered pins; tap a pin to see the piece, tap again to add/remove it from the bag.
+- "In this look" side list with a crop thumbnail per piece.
+- Rack focus: other figures blur and fade when a look is open.
+- Mouse / phone-tilt parallax (off when reduced motion is set).
+- Edit `assets/template.html`, then run `python3 tools/build_site.py products.json --out index.html`.
+- Prices are still placeholders.
