@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--glow:#fff;--ink:#161616;--pn:#f6f5f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;overflow:hidden;background:#fff;color:var(--ink);font:300 12px/1.4 "Hanken Grotesk",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pill{border:1px dashed var(--ink);border-radius:99px;padding:6px 13px;background:none;cursor:pointer;letter-spacing:.04em}
+.bar{position:fixed;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-size:24px;font-weight:300;letter-spacing:.02em}
+.brand sup{font-size:9px}
+#idx{position:fixed;left:14px;top:50%;transform:translateY(-50%)}
+#mode{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+#mode button{background:none;border:0;padding:12px 7px;font-size:10px;letter-spacing:.06em;cursor:pointer}
+#mode .on{background:var(--ink);color:var(--bg)}
+#hint{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:62px;height:62px;border:1px dashed var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px;letter-spacing:.08em;pointer-events:none;transition:opacity .5s}
+#cap{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#cap h1{margin:2px 0 0;font:italic 400 clamp(26px,5vw,40px)/1 "Instrument Serif",serif}
+#shop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
+#shop b{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-size:20px;cursor:pointer}
+.panel{position:fixed;top:0;bottom:0;width:min(380px,100%);background:var(--pn);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 22px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:5;box-sizing:border-box}
+#rp{right:0;transform:translateX(102%)}#ix{left:0;transform:translateX(-102%)}
+#rp.open,#ix.open{transform:none}
+.x{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:18px;width:34px;height:34px;border-radius:50%;border:1px dashed var(--ink);background:none;font-size:18px;cursor:pointer}
+#ix .x{left:auto;right:18px}
+.panel h2{margin:6px 0 8px;text-align:center;font-size:36px;font-weight:300}
+.panel h2 sup{font-size:11px}
+.m{text-align:center;margin:0 0 16px;letter-spacing:.05em}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:6px;padding:12px 0;border-top:1px dashed var(--ink);align-items:start}
+.row small{display:block;opacity:.6}
+.row .p{text-align:right}
+.pill.sm{display:block;margin-top:6px;padding:3px 10px;font-size:10px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px;padding:12px 0;border-top:1px dashed var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;border-top:1px dashed var(--ink);padding-top:10px}
+.full{width:100%;margin:14px 0;padding:15px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;letter-spacing:.06em}
+.th{display:block;width:100%;height:210px;object-fit:contain;object-position:center bottom;margin:0 0 6px}
+.dot{position:fixed;left:0;top:0;z-index:4;display:block;width:26px;height:26px;margin:-13px 0 0 -13px;background:none;border:0;padding:0;cursor:pointer;will-change:transform}
+.dot b{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#161616;color:#fff;display:grid;place-items:center;font:500 11px "Hanken Grotesk",sans-serif;flex:none}
+.dot span{position:absolute;left:33px;top:3px;background:#fff;border:1px dashed #161616;border-radius:99px;padding:3px 10px;font-size:10px;line-height:1.3;white-space:nowrap;color:#161616;transition:top .2s}
+.dot.l span{left:auto;right:33px}
+.dot.on b{background:#2d7a4f}
+#mt{display:none}
+.x2{width:34px;height:34px;border-radius:50%;border:1px dashed #161616;background:none;font-size:18px;cursor:pointer;color:#161616}
+@media(max-width:700px){#mt{display:flex;position:fixed;left:16px;right:16px;top:calc(54px + env(safe-area-inset-top,0px));justify-content:space-between;align-items:center;z-index:4;font:400 28px "Instrument Serif",serif}#mt i{font-style:italic}#mt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100% - 50px)}
+#rp{top:auto;height:46%;border-radius:18px 18px 0 0;transform:translateY(102%);padding-top:14px}#rp.open{transform:none}.panel h2,.panel .m,.th,#rp .x{display:none}}
+.pin{height:100%;overflow:auto;overscroll-behavior:contain}
+#il{max-height:calc(100% - 100px);overflow:auto}
+.bc{height:42px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px)}
+#ix button.it{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:13px 0;cursor:pointer;text-align:left;font:italic 400 26px "Instrument Serif",serif}
+#ix button.it small{font:300 11px "Hanken Grotesk",sans-serif}
+#ix h3{margin:44px 0 6px;font-weight:300;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style></head><body>
+<canvas id="c" aria-label="3D lookbook. Drag to rotate, tap a figure to shop its look."></canvas>
+<div class="bar"><span id="clk">18:25 · No service</span><div class="brand">__BRAND__<sup>®</sup></div><span class="pill" id="bag">Bag (0)</span></div>
+<button class="pill" id="idx">Index</button>
+<div id="mode"><button class="on" data-m="ring">RING</button><button data-m="grid">GRID</button></div>
+<div id="hint">DRAG</div>
+<div id="cap"><span id="no">01 / 06</span><h1 id="nm"></h1></div>
+<div id="shop"><span>Shop the look</span><b id="plus" aria-label="Shop the look">+</b></div>
+<div id="hs"></div><div id="mt"></div>
+<aside class="panel" id="ix"><button class="x" id="ixc" aria-label="Close index">×</button><h3>Index</h3><div id="il"></div></aside>
+<aside class="panel" id="rp"></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const L=__LOOKS__,N=L.length,step=Math.PI*2/N,$=id=>document.getElementById(id);
+const c=$('c'),R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,60);
+S.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,1.05));
+const D=new THREE.DirectionalLight(0xffffff,.85);D.position.set(2,6,5);S.add(D);
+const mat=x=>new THREE.MeshStandardMaterial({color:x,roughness:.78});
+function fig(k){const[j,p,s,sk,h]=k,g=new THREE.Group();
+const add=(geo,col,x,y,z,rx,rz)=>{const m=new THREE.Mesh(geo,mat(col));m.position.set(x,y,z);m.rotation.set(rx||0,0,rz||0);g.add(m)};
+for(const d of[-1,1]){
+add(new THREE.CylinderGeometry(.16,.13,.95,12),p,d*.19,.62,0);
+add(new THREE.BoxGeometry(.24,.14,.42),s,d*.19,.08,.07);
+add(new THREE.CylinderGeometry(.1,.09,.8,10),j,d*.5,1.38,0,0,d*.18);
+add(new THREE.SphereGeometry(.1,10,8),sk,d*.57,.95,0);
+add(new THREE.CylinderGeometry(.1,.1,.08,12),'#222',d*.29,2.15,0,0,Math.PI/2)}
+add(new THREE.CylinderGeometry(.4,.34,.85,16),j,0,1.45,0);
+add(new THREE.SphereGeometry(.27,18,14),sk,0,2.12,0);
+add(new THREE.SphereGeometry(.29,18,10,0,6.283,0,1.7),h,0,2.15,-.02);
+add(new THREE.TorusGeometry(.3,.035,8,20,Math.PI),'#222',0,2.15,0);
+const sh=new THREE.Mesh(new THREE.CircleGeometry(.75,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.13}));
+sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);return g}
+const IMG=__IMAGES__;
+const HT=__HEIGHTS__,tl=new THREE.TextureLoader(),F=L.map((l,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,alphaTest:.02}));g.userData.i=i;tl.load(IMG[i],t=>{m.material.map=t;m.material.opacity=1;m.material.needsUpdate=true;const h=HT[i];m.scale.set(h*t.image.width/t.image.height,h,1);m.position.y=h/2;g.userData.w=h*t.image.width/t.image.height;g.userData.h=h});g.add(m);const sh=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.1}));sh.scale.set(HT[i]*.28,HT[i]*.09,1);sh.rotation.x=-Math.PI/2;sh.position.y=.01;g.add(sh);S.add(g);return g});
+let vy=0,isP=false,rot=0,tgt=0,mode='ring',act=0,drag=0,lx=0,moved=0,vel=0,RR=3.4,cols=3,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const w=innerWidth,h=innerHeight,a=w/h,P=a<.8;R.setSize(w,h,false);C.aspect=a;
+C.position.set(0,4.4,P?14.5:10);C.lookAt(0,1.1,-1.5);C.updateProjectionMatrix();RR=Math.max(P?1.9:3.4,N>2?1.2/Math.sin(Math.PI/N):2);cols=P?2:(N>6?4:3);isP=P}
+addEventListener('resize',size);size();
+const mod=(a,n)=>((a%n)+n)%n;
+function go(i){let d=mod(-i*step-tgt+Math.PI,Math.PI*2)-Math.PI;tgt+=d}
+function tick(t){requestAnimationFrame(tick);
+if(!drag)rot+=(tgt-rot)*.09;
+const rows=Math.ceil(N/cols),gs=rows>2?.45:.55,k2=gs/.55;
+F.forEach((g,i)=>{let x,y,z,s;
+if(mode=='ring'){const a=i*step+rot;x=Math.sin(a)*RR;z=Math.cos(a)*RR-RR;y=0;const d=(Math.cos(a)+1)/2;s=.6+.54*Math.pow(d,2.2);if(g.userData.w)g.children[0].material.opacity=.3+.7*Math.pow(d,1.4)}
+else{if(g.userData.w)g.children[0].material.opacity=1;x=(i%cols-(cols-1)/2)*2.3*k2;y=((rows-1)/2-Math.floor(i/cols))*1.75*k2+.5;z=0;s=gs}
+g.position.x+=(x-g.position.x)*.1;g.position.y+=(y-g.position.y)*.1;g.position.z+=(z-g.position.z)*.1;
+const k=g.scale.x+(s-g.scale.x)*.1;g.scale.setScalar(k);
+g.rotation.x=-.06;g.rotation.y=still?0:Math.sin(t*.0012+i*1.7)*.1});
+const n=mod(Math.round(-tgt/step),N);if(n!=act){act=n;cap()}
+place();const tv=(isP&&hot>=0)?innerHeight*.16:0;vy+=(tv-vy)*.12;if(Math.abs(vy)>.5||Math.abs(tv-vy)>.5)C.setViewOffset(innerWidth,innerHeight,0,Math.round(vy),innerWidth,innerHeight);else if(C.view&&C.view.enabled)C.clearViewOffset();R.render(S,C)}
+function cap(){$('no').textContent=String(act+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('nm').textContent=L[act].n}
+cap();requestAnimationFrame(tick);
+c.onpointerdown=e=>{drag=1;lx=e.clientX;moved=0;vel=0;c.setPointerCapture(e.pointerId);$('hint').style.opacity=0};
+c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);if(mode=='ring'){vel=dx*.007;rot+=vel;tgt=rot}};
+c.onpointerup=e=>{drag=0;if(moved<6)pick(e);else if(mode=='ring')tgt=Math.round((rot+vel*10)/step)*step};
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pick(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,C);
+const h=ray.intersectObjects(F,true)[0];if(!h)return;let o=h.object;while(!('i' in o.userData))o=o.parent;
+const k=o.userData.i;if(mode=='grid'){act=k;cap()}else go(k);rc(k)}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
+document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x==b))});
+const bag=new Set(),upd=()=>$('bag').textContent='Bag ('+bag.size+')';
+function rc(i){const l=L[i],sub=l.i.reduce((a,b)=>a+b[2],0),dc=sub*__DISC__,all=l.i.every((_,k)=>bag.has(i+'-'+k));
+$('rp').innerHTML='<div class="pin"><button class="x" onclick="shut()" aria-label="Close">×</button><h2>__BRAND__<sup>®</sup></h2><p class="m">__PLACE__<br>Look 0'+(i+1)+' — '+l.n+'</p><img class="th" src="'+IMG[i]+'" alt="'+l.n+'">'+
+l.i.map((t,k)=>'<div class="row"><span>0'+(k+1)+'</span><span>'+t[0]+'<small>'+t[1]+'</small></span><span class="p">__CUR__ '+t[2]+'<button class="pill sm" onclick="tog('+i+','+k+')">'+(bag.has(i+'-'+k)?'Added':'Add')+'</button></span></div>').join('')+
+'<div class="sum"><span>Subtotal</span><span>__CUR__ '+sub+'</span><span>Full look −__DISCP__%</span><span>−__CUR__ '+dc.toFixed(2)+'</span></div><div class="tot"><span>Total</span><span>__CUR__ '+(sub-dc).toFixed(2)+'</span></div><button class="full" onclick="full('+i+')">'+(all?'Look in bag — remove':'Add full look to bag')+'</button><div class="bc"></div><p class="m" style="margin-top:12px">__TAGLINE__</p></div>';
+$('ix').classList.remove('open');$('rp').classList.add('open');hs(i);mt(i)}
+function tog(i,k){const x=i+'-'+k;bag.has(x)?bag.delete(x):bag.add(x);upd();rc(i)}
+function full(i){const ks=L[i].i.map((_,k)=>i+'-'+k),all=ks.every(x=>bag.has(x));ks.forEach(x=>all?bag.delete(x):bag.add(x));upd();rc(i)}
+let hot=-1;const V=new THREE.Vector3(),bag2=()=>0;
+function hs(i){hot=i;$('hs').innerHTML=L[i].i.map((t,j)=>'<button class="dot'+(bag.has(i+'-'+j)?' on':'')+'" onclick="tog('+i+','+j+')" aria-label="'+t[0]+'"><b>'+(bag.has(i+'-'+j)?'✓':j+1)+'</b><span>'+t[0]+' · __CUR__ '+t[2]+'</span></button>').join('');place()}
+function place(){if(hot<0)return;const g=F[hot],u=g.userData;if(!u.w)return;g.updateMatrixWorld(true);const ps=[];[...$('hs').children].forEach((b,j)=>{const p=L[hot].i[j][3];V.set((p[0]-.5)*u.w,p[1]*u.h,0);g.localToWorld(V);V.project(C);const x=(V.x*.5+.5)*innerWidth,y=(-V.y*.5+.5)*innerHeight;b.style.transform='translate('+x+'px,'+y+'px)';b.classList.toggle('l',x>innerWidth*.56);ps.push({b,y,s:b.firstElementChild.nextElementSibling})});
+let last=-99;ps.slice().sort((p,q)=>p.y-q.y).forEach(p=>{const ly=Math.max(p.y,last+24);last=ly;p.s.style.top=(ly-p.y+3)+'px'})}
+function mt(i){$('mt').innerHTML='<span>0'+(i+1)+'. <i>'+L[i].n+'</i></span><button class="x2" onclick="shut()" aria-label="Close">×</button>'}
+function shut(){$('mt').innerHTML='';hot=-1;$('hs').innerHTML='';$('rp').classList.remove('open')}
+$('il').innerHTML=L.map((l,i)=>'<button class="it" data-i="'+i+'"><span>0'+(i+1)+'. '+l.n+'</span><small>__CUR__ '+l.i.reduce((a,b)=>a+b[2],0)+'</small></button>').join('');
+document.querySelectorAll('#il .it').forEach(b=>b.onclick=()=>{mode='ring';document.querySelector('#mode [data-m=ring]').click();go(+b.dataset.i);$('ix').classList.remove('open')});
+$('idx').onclick=()=>{shut();$('ix').classList.add('open')};$('ixc').onclick=()=>$('ix').classList.remove('open');
+$('plus').onclick=()=>rc(act);
+addEventListener('keydown',e=>{if(e.key=='Escape'){shut();$('ix').classList.remove('open')}});
+const clk=()=>{const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' · No service'};clk();setInterval(clk,30000);
+</script></body></html>

@@ -1,0 +1,26 @@
+# Kebir Noble Menswear — 3D collection
+
+A drag-to-explore 3D collection of suits: tap a look to see the jacket, trousers, shirt, tie and accessories with prices, and add items to a bag. One static page, no server.
+
+## Publish on GitHub Pages
+1. Create an empty repo on GitHub (for example `kebir-3d-store`).
+2. In this folder run:
+   ```
+   git remote add origin https://github.com/<your-user>/kebir-3d-store.git
+   git push -u origin main
+   ```
+3. GitHub: Settings → Pages → Source "Deploy from a branch" → `main` / root. The site appears at `https://<your-user>.github.io/kebir-3d-store/`.
+
+## Edit products
+Edit `products.json` (look names, items, prices; `spot` = where a price tag sits on the photo, fractions from the left and from the bottom), put cutout photos in `images/`, then rebuild:
+```
+pip install pillow
+python3 tools/build_site.py products.json --out index.html
+```
+New photos: `tools/cutout.py` (needs `pip install "rembg[cpu]"`) then `tools/clean_cutouts.py`.
+
+## Before you go public
+- **Prices are placeholders** (all looks use the same demo prices). Replace them with Kebir's real prices.
+- Look and item names were written from the photos; check them.
+- Add a real contact (phone / Telegram / TikTok) for ordering; the bag is a demo and does not send orders.
+- three.js loads from cdnjs and fonts from Google Fonts, so visitors need internet access.

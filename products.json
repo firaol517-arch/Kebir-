@@ -1,0 +1,612 @@
+{
+ "brand": "Kebir",
+ "title": "Kebir Noble Menswear — 3D Collection",
+ "description": "An interactive 3D collection for Kebir Noble Menswear, Addis Ababa. Drag the ring of suits, tap one to see the jacket, shirt, tie and accessories with prices.",
+ "place": "Noble Menswear · Addis Ababa",
+ "tagline": "The home of luxury suits · Bisrate Gebriel, Africa Insurance Bldg, 3rd floor",
+ "currency": "ETB",
+ "discount_percent": 10,
+ "looks": [
+  {
+   "name": "Cream double-breasted",
+   "image": "images/look01.png",
+   "height": 2.6,
+   "items": [
+    {
+     "name": "Cream double-breasted jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "name": "Cream trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "name": "Burgundy shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.85
+     ]
+    },
+    {
+     "name": "Silver tie with clip",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.53,
+      0.67
+     ]
+    },
+    {
+     "name": "Burgundy pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.78,
+      0.66
+     ]
+    },
+    {
+     "name": "Gold stag lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.69,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grey blazer",
+   "image": "images/look02.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Grey single-breasted blazer",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "name": "Black pleated trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.55,
+      0.12
+     ]
+    },
+    {
+     "name": "Black shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.47,
+      0.86
+     ]
+    },
+    {
+     "name": "Polka-dot silk tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.51,
+      0.6
+     ]
+    },
+    {
+     "name": "Grey pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.82,
+      0.73
+     ]
+    },
+    {
+     "name": "Gold stag lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.76,
+      0.86
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Black double-breasted",
+   "image": "images/look03.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Black double-breasted jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.38
+     ]
+    },
+    {
+     "name": "Black trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "name": "White shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "name": "Burgundy satin tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.52,
+      0.73
+     ]
+    },
+    {
+     "name": "Burgundy pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.81,
+      0.73
+     ]
+    },
+    {
+     "name": "Gold lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.69,
+      0.87
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Navy classic",
+   "image": "images/look04.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Navy two-button jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "name": "Navy trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "name": "White textured shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "name": "Leaf-print tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.52,
+      0.67
+     ]
+    },
+    {
+     "name": "Matching pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.8,
+      0.75
+     ]
+    },
+    {
+     "name": "Gold lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.78,
+      0.86
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Black and red",
+   "image": "images/look05.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Black peak-lapel jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.42
+     ]
+    },
+    {
+     "name": "Black trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "name": "Black shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.86
+     ]
+    },
+    {
+     "name": "Red satin tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.51,
+      0.67
+     ]
+    },
+    {
+     "name": "Red pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.81,
+      0.72
+     ]
+    },
+    {
+     "name": "Gold lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.76,
+      0.87
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brown corduroy",
+   "image": "images/look06.png",
+   "height": 2.4,
+   "items": [
+    {
+     "name": "Brown corduroy jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.38
+     ]
+    },
+    {
+     "name": "Cream shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.86
+     ]
+    },
+    {
+     "name": "Orange print tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.42,
+      0.7
+     ]
+    },
+    {
+     "name": "Silver tie clip",
+     "category": "Accessories",
+     "price": 800,
+     "spot": [
+      0.42,
+      0.74
+     ]
+    },
+    {
+     "name": "Gold stag lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.69,
+      0.82
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pinstripe grey",
+   "image": "images/look07.png",
+   "height": 2.4,
+   "items": [
+    {
+     "name": "Light grey pinstripe blazer",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.35
+     ]
+    },
+    {
+     "name": "White shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.47,
+      0.78
+     ]
+    },
+    {
+     "name": "Striped silk tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.49,
+      0.53
+     ]
+    },
+    {
+     "name": "Navy pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.76,
+      0.47
+     ]
+    },
+    {
+     "name": "Gold stag lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.73,
+      0.68
+     ]
+    },
+    {
+     "name": "Silver tie clip",
+     "category": "Accessories",
+     "price": 800,
+     "spot": [
+      0.49,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Black and blue",
+   "image": "images/look08.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Black two-button jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.38
+     ]
+    },
+    {
+     "name": "Black trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.55,
+      0.1
+     ]
+    },
+    {
+     "name": "Cream shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.83
+     ]
+    },
+    {
+     "name": "Blue floral tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.52,
+      0.73
+     ]
+    },
+    {
+     "name": "Blue pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.81,
+      0.73
+     ]
+    },
+    {
+     "name": "Gold lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.74,
+      0.85
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Olive brown",
+   "image": "images/look09.png",
+   "height": 2.3,
+   "items": [
+    {
+     "name": "Olive-brown jacket",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.4
+     ]
+    },
+    {
+     "name": "Black shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.88
+     ]
+    },
+    {
+     "name": "Gold floral tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.6,
+      0.53
+     ]
+    },
+    {
+     "name": "Black pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.93,
+      0.66
+     ]
+    },
+    {
+     "name": "Gold lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.9,
+      0.8
+     ]
+    },
+    {
+     "name": "Silver tie clip",
+     "category": "Accessories",
+     "price": 800,
+     "spot": [
+      0.6,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sand blazer",
+   "image": "images/look10.png",
+   "height": 2.5,
+   "items": [
+    {
+     "name": "Sand single-breasted blazer",
+     "category": "Jackets",
+     "price": 14500,
+     "spot": [
+      0.25,
+      0.38
+     ]
+    },
+    {
+     "name": "Navy trousers",
+     "category": "Trousers",
+     "price": 5200,
+     "spot": [
+      0.55,
+      0.1
+     ]
+    },
+    {
+     "name": "Black shirt",
+     "category": "Shirts",
+     "price": 2400,
+     "spot": [
+      0.5,
+      0.84
+     ]
+    },
+    {
+     "name": "Dotted silk tie",
+     "category": "Ties",
+     "price": 1600,
+     "spot": [
+      0.53,
+      0.58
+     ]
+    },
+    {
+     "name": "Navy pocket square",
+     "category": "Accessories",
+     "price": 700,
+     "spot": [
+      0.8,
+      0.71
+     ]
+    },
+    {
+     "name": "Gold stag lapel pin",
+     "category": "Accessories",
+     "price": 900,
+     "spot": [
+      0.7,
+      0.81
+     ]
+    }
+   ]
+  }
+ ]
+}
