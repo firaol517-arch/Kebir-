@@ -32,3 +32,5 @@ New photos: `tools/cutout.py` (needs `pip install "rembg[cpu]"`) then `tools/cle
 - Mouse / phone-tilt parallax (off when reduced motion is set).
 - Edit `assets/template.html`, then run `python3 tools/build_site.py products.json --out index.html`.
 - Prices are still placeholders.
+- Timeline bar with one segment per look, prev/next arrows and ← → keys.
+- Receipt shows the struck-through subtotal next to the bundle total.

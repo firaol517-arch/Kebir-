@@ -26,6 +26,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #hint{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:62px;height:62px;border:1px dashed var(--ac);color:var(--ac);border-radius:50%;display:grid;place-items:center;font-size:10px;letter-spacing:.08em;pointer-events:none;transition:opacity .5s}
 #cap{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #cap h1{margin:2px 0 0;font:italic 400 clamp(26px,5vw,40px)/1 "Instrument Serif",serif}
+#tl{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(44vw,440px);display:flex;align-items:center;gap:10px}
+#tl .seg{display:flex;flex:1;gap:4px}
+#tl .seg button{flex:1;height:22px;padding:0;background:none;border:0;cursor:pointer;position:relative}
+#tl .seg button::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ink);opacity:.2;transition:opacity .3s,height .3s,top .3s}
+#tl .seg button.on::after{opacity:1;height:3px;top:9px;background:var(--ac)}
+#tl .ar{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;font-size:16px;cursor:pointer;flex:none}
+#tl .ar:focus-visible,#tl .seg button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:700px){#tl{width:calc(100vw - 36px);bottom:calc(150px + env(safe-area-inset-bottom,0px))}#hint{display:none}}
 #shop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
 #shop b{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-size:20px;cursor:pointer}
 .panel{position:fixed;top:0;bottom:0;width:min(380px,100%);background:var(--pn);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 22px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:5;box-sizing:border-box}
@@ -75,7 +83,7 @@ body.open #tip,body.open #hint{display:none}
 #ix button.it{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:13px 0;cursor:pointer;text-align:left;font:italic 400 26px "Instrument Serif",serif}
 #ix button.it small{font:300 11px "Hanken Grotesk",sans-serif}
 #ix h3{margin:44px 0 6px;font-weight:300;letter-spacing:.05em}
-body.open #idx{display:none}
+body.open #idx,body.open #tl{display:none}
 @media(max-width:700px){body.open #mode,body.open #cap{display:none}}
 @media(prefers-reduced-motion:reduce){.panel{transition:none}.dot b{animation:none!important}}
 </style></head><body>
@@ -85,6 +93,7 @@ body.open #idx{display:none}
 <div id="mode"><button class="on" data-m="ring">RING</button><button data-m="grid">GRID</button></div>
 <div id="hint">DRAG</div>
 <div id="cap"><span id="no">01 / 06</span><h1 id="nm"></h1><span id="pr"></span><span id="tip">Drag to turn · tap a figure to open its look · tap a pin to see the piece</span></div>
+<div id="tl"><button class="ar" id="pv" aria-label="Previous look">←</button><div class="seg" id="sg"></div><button class="ar" id="nx" aria-label="Next look">→</button></div>
 <div id="shop"><span>Shop the look</span><b id="plus" aria-label="Shop the look">+</b></div>
 <div id="hs"></div><div id="mt"></div>
 <aside class="panel" id="ix"><button class="x" id="ixc" aria-label="Close index">×</button><h3>Index</h3><div id="il"></div></aside>
@@ -143,7 +152,11 @@ const tz=(isP&&hot>=0)?.7:1;zm+=(tz-zm)*.12;if(Math.abs(C.zoom-zm)>.001){C.zoom=
 const tv=(isP&&hot>=0)?innerHeight*.07:0,tx=(!isP&&hot>=0)?Math.min(380,innerWidth)/2:0;vy+=(tv-vy)*.12;vx+=(tx-vx)*.1;
 if(Math.abs(vy)>.5||Math.abs(vx)>.5||Math.abs(tv-vy)>.5||Math.abs(tx-vx)>.5)C.setViewOffset(innerWidth,innerHeight,Math.round(vx),Math.round(vy),innerWidth,innerHeight);else if(C.view&&C.view.enabled)C.clearViewOffset();
 place();R.render(S,C)}
-function cap(){$('no').textContent=String(act+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('nm').textContent=L[act].n;const sb=L[act].i.reduce((a,b)=>a+(+b[2]||0),0);$('pr').textContent='ETB '+Math.round(sb*(1-0.1)).toLocaleString('en-US')+' · '+L[act].i.length+' pieces · tap to shop'}
+function step1(d){const k=mod(act+d,N);if(mode=='grid'){act=k;cap()}else go(k)}
+$('pv').onclick=()=>step1(-1);$('nx').onclick=()=>step1(1);
+$('sg').innerHTML=L.map((l,i)=>'<button aria-label="Look '+(i+1)+': '+l.n.replace(/"/g,'')+'"></button>').join('');
+[...$('sg').children].forEach((b,i)=>b.onclick=()=>{if(mode=='grid'){act=i;cap()}else go(i)});
+function cap(){[...$('sg').children].forEach((b,i)=>b.classList.toggle('on',i==act));$('no').textContent=String(act+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('nm').textContent=L[act].n;const sb=L[act].i.reduce((a,b)=>a+(+b[2]||0),0);$('pr').textContent='ETB '+Math.round(sb*(1-0.1)).toLocaleString('en-US')+' · '+L[act].i.length+' pieces · tap to shop'}
 cap();requestAnimationFrame(tick);
 c.onpointerdown=e=>{drag=1;lx=e.clientX;moved=0;vel=0;c.setPointerCapture(e.pointerId);$('hint').style.opacity=0};
 c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);if(mode=='ring'){vel=dx*.007;rot+=vel;tgt=rot}};
@@ -163,7 +176,7 @@ function th(i,k,t){const key=i+'-'+k;if(!TH[key]){const im=IE[i];if(!im.complete
 function rc(i){if(hot!==i)sel=-1;const l=L[i],sub=l.i.reduce((a,b)=>a+b[2],0),dc=sub*0.1,all=l.i.every((_,k)=>bag.has(i+'-'+k));
 $('rp').innerHTML='<div class="pin"><button class="x" onclick="shut()" aria-label="Close">×</button><h2>KEBIR<sup>®</sup></h2><p class="m">Noble Menswear · Addis Ababa<br>Look 0'+(i+1)+' — '+l.n+'</p><div class="lh"><span>In this look</span><span>'+l.i.length+' PIECES</span></div>'+
 l.i.map((t,k)=>'<div class="row'+(k==sel?' sel':'')+'" data-j="'+k+'"><button class="rb" onclick="selRow('+k+')" aria-label="Show piece '+(k+1)+' on the figure"><span class="th2">'+th(i,k,t)+'</span><span class="rn"><i>0'+(k+1)+'</i>'+t[0]+'<small>'+t[1]+'</small></span></button><span class="p">ETB '+t[2]+'<button class="pill sm" onclick="tog('+i+','+k+')">'+(bag.has(i+'-'+k)?'Added':'Add')+'</button></span></div>').join('')+
-'<div class="sum"><span>Subtotal</span><span>ETB '+sub+'</span><span>Full look −10%</span><span>−ETB '+dc.toFixed(2)+'</span></div><div class="tot"><span>Total</span><span>ETB '+(sub-dc).toFixed(2)+'</span></div><button class="full" onclick="full('+i+')">'+(all?'Look in bag — remove':'Add full look to bag')+'</button><div class="bc"></div><p class="m" style="margin-top:12px">The home of luxury suits · Bisrate Gebriel, Africa Insurance Bldg, 3rd floor</p></div>';
+'<div class="sum"><span>Subtotal</span><span>ETB '+sub+'</span><span>Full look −10%</span><span>−ETB '+dc.toFixed(2)+'</span></div><p class="m" style="margin:10px 0 0">Complete the look · bundle all '+L[i].i.length+' and save 10%</p><div class="tot"><span>Total</span><span><s style="font-size:13px;opacity:.5;margin-right:8px">ETB '+sub+'</s>ETB '+(sub-dc).toFixed(2)+'</span></div><button class="full" onclick="full('+i+')">'+(all?'Look in bag — remove':'Add full look to bag')+'</button><div class="bc"></div><p class="m" style="margin-top:12px">The home of luxury suits · Bisrate Gebriel, Africa Insurance Bldg, 3rd floor</p></div>';
 $('ix').classList.remove('open');$('rp').classList.add('open');hs(i);mt(i);
 const r=document.querySelector('#rp .row.sel');if(r&&sel>=0)r.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
 function tog(i,k){const x=i+'-'+k;bag.has(x)?bag.delete(x):bag.add(x);upd();rc(i)}
@@ -182,6 +195,6 @@ $('il').innerHTML=L.map((l,i)=>'<button class="it" data-i="'+i+'"><span>0'+(i+1)
 document.querySelectorAll('#il .it').forEach(b=>b.onclick=()=>{mode='ring';document.querySelector('#mode [data-m=ring]').click();go(+b.dataset.i);$('ix').classList.remove('open')});
 $('idx').onclick=()=>{shut();$('ix').classList.add('open')};$('ixc').onclick=()=>$('ix').classList.remove('open');
 $('plus').onclick=()=>rc(act);
-addEventListener('keydown',e=>{if(e.key=='Escape'){shut();$('ix').classList.remove('open')}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){shut();$('ix').classList.remove('open')}else if(hot<0&&(e.key=='ArrowLeft'||e.key=='ArrowRight'))step1(e.key=='ArrowLeft'?-1:1)});
 const clk=()=>{const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' · No service'};clk();setInterval(clk,30000);
 </script></body></html>
