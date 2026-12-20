@@ -35,3 +35,4 @@ New photos: `tools/cutout.py` (needs `pip install "rembg[cpu]"`) then `tools/cle
 - Timeline bar with one segment per look, prev/next arrows and ← → keys.
 - Receipt shows the struck-through subtotal next to the bundle total.
 - Four layouts: RING, LINE (front figure large, blurred neighbours, morph while moving), QUEUE (even row), GRID. Phones start in LINE; swipe to change look.
+- Visual style: clean white stage, light sans type, white pins with soft shadow, rounded white label pills, thin solid lines (accent in `products.json` is now black; change `accent` / `background_edge` to restyle).
